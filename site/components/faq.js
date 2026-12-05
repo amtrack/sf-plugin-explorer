@@ -3,10 +3,7 @@ customElements.define(
   class extends HTMLElement {
     connectedCallback() {
       const details = this.querySelector("details");
-      details.classList.add(
-        "slds-accordion__list-item",
-        "slds-accordion__section"
-      );
+      details.classList.add("slds-accordion__list-item", "slds-accordion__section");
       const summary = this.querySelector("summary");
       summary.innerHTML =
         `<svg
@@ -17,5 +14,5 @@ customElements.define(
       >` + summary.innerHTML;
       summary.classList.add("slds-accordion__summary-heading");
     }
-  }
+  },
 );

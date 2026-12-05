@@ -1,14 +1,11 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
   <head>
     <title>SF Plugin Explorer</title>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
     <meta name="description" content="" />
-    <link
-      href="./vendor/salesforce-lightning-design-system.min.css"
-      rel="stylesheet"
-    />
+    <link href="./vendor/salesforce-lightning-design-system.min.css" rel="stylesheet" />
     <link href="./grid.css" rel="stylesheet" />
     <link href="./custom.css" rel="stylesheet" />
   </head>
@@ -18,12 +15,8 @@
         <div
           class="slds-context-bar__item slds-context-bar__dropdown-trigger slds-dropdown-trigger slds-dropdown-trigger_click slds-no-hover"
         >
-          <span
-            class="slds-context-bar__label-action slds-context-bar__app-name"
-          >
-            <span class="slds-truncate" title="SF Plugin Explorer"
-              >SF Plugin Explorer</span
-            >
+          <span class="slds-context-bar__label-action slds-context-bar__app-name">
+            <span class="slds-truncate" title="SF Plugin Explorer">SF Plugin Explorer</span>
           </span>
         </div>
       </div>
@@ -36,9 +29,7 @@
             aria-controls="panel-plugins"
             id="tab-plugins"
           >
-            <a href="#" class="slds-context-bar__label-action" title="Plugins"
-              >Plugins
-            </a>
+            <a href="#" class="slds-context-bar__label-action" title="Plugins">Plugins </a>
           </li>
           <li
             class="slds-context-bar__item"
@@ -47,9 +38,7 @@
             aria-controls="panel-commands"
             id="tab-commands"
           >
-            <a href="#" class="slds-context-bar__label-action" title="Commands"
-              >Commands
-            </a>
+            <a href="#" class="slds-context-bar__label-action" title="Commands">Commands </a>
           </li>
           <li
             class="slds-context-bar__item"
@@ -70,7 +59,9 @@
         <input type="checkbox" id="hide-official" />
         <label class="slds-checkbox__label" for="hide-official">
           <span class="slds-checkbox_faux"></span>
-          <span class="slds-form-element__label">Hide official Salesforce plugins (@salesforce/*)</span>
+          <span class="slds-form-element__label"
+            >Hide official Salesforce plugins (@salesforce/*)</span
+          >
         </label>
       </div>
     </div>
@@ -104,27 +95,23 @@
           <ul class="slds-accordion">
             <slds-faq role="listitem" class="sfp-faq-listitem">
               <details open>
-                <summary>
-                  How does this compare to the awesome-sfdx-plugins list?
-                </summary>
+                <summary>How does this compare to the awesome-sfdx-plugins list?</summary>
                 <div class="sfp-faq-listitem-content">
                   <p>
                     The
-                    <a
-                      href="https://github.com/mshanemc/awesome-sfdx-plugins"
-                      target="_blank"
+                    <a href="https://github.com/mshanemc/awesome-sfdx-plugins" target="_blank"
                       >awesome-sfdx-plugins</a
                     >
-                    by Shane McLaughlin provides a community-driven list of sf
-                    plugins with a hand-crafted description.
+                    by Shane McLaughlin provides a community-driven list of sf plugins with a
+                    hand-crafted description.
                   </p>
                   <p>
-                    The SF Plugin Explorer scrapes data from various sources to
-                    allow searching for sf plugins including their commands.
+                    The SF Plugin Explorer scrapes data from various sources to allow searching for
+                    sf plugins including their commands.
                   </p>
                   <p>
-                    Both the awesome-sfdx-plugins and the SF Plugin Explorer are
-                    great resources to discover new and useful sf plugins.
+                    Both the awesome-sfdx-plugins and the SF Plugin Explorer are great resources to
+                    discover new and useful sf plugins.
                   </p>
                 </div>
               </details>
@@ -133,8 +120,8 @@
               <details open>
                 <summary>How often is the data updated?</summary>
                 <div class="sfp-faq-listitem-content">
-                  The data is updated daily using a scheduled GitHub Action.
-                  Last updated: <time></time>
+                  The data is updated daily using a scheduled GitHub Action. Last updated:
+                  <time></time>
                 </div>
               </details>
             </slds-faq>
@@ -149,17 +136,14 @@
                       target="_blank"
                       >NPM registry</a
                     >
-                    for the keywords <code>sf-plugin</code> and
-                    <code>sfdx-plugin</code> which should be included in any
-                    plugin generated using the
+                    for the keywords <code>sf-plugin</code> and <code>sfdx-plugin</code> which
+                    should be included in any plugin generated using the
                     <code>sf plugins generate</code> command.
                   </p>
                   <p>
-                    Please double-check that your plugin includes these keywords
-                    in
-                    <code>package.json > keywords</code>. If you're not the
-                    author of a plugin you're missing here, please consider
-                    creating a Pull Request
+                    Please double-check that your plugin includes these keywords in
+                    <code>package.json > keywords</code>. If you're not the author of a plugin
+                    you're missing here, please consider creating a Pull Request
                     <a
                       href="https://github.com/forcedotcom/SFDX-Data-Move-Utility/pull/794"
                       target="_blank"
@@ -174,8 +158,7 @@
                       target="_blank"
                       >build logs</a
                     >
-                    and search for your plugin name to see if it is excluded for
-                    some reasons.
+                    and search for your plugin name to see if it is excluded for some reasons.
                   </p>
                 </div>
               </details>
@@ -184,14 +167,11 @@
               <details open>
                 <summary>Is this open-source?</summary>
                 <div class="sfp-faq-listitem-content">
-                  Yes, both the website and the scripts to query the data are
-                  available at
-                  <a
-                    href="https://github.com/amtrack/sf-plugin-explorer"
-                    target="_blank"
+                  Yes, both the website and the scripts to query the data are available at
+                  <a href="https://github.com/amtrack/sf-plugin-explorer" target="_blank"
                     >https://github.com/amtrack/sf-plugin-explorer</a
-                  >. Please note that it is still in a very early stage so
-                  please ping us before making contributions.
+                  >. Please note that it is still in a very early stage so please ping us before
+                  making contributions.
                 </div>
               </details>
             </slds-faq>
@@ -203,14 +183,8 @@
             role="status"
           >
             <div class="slds-media__figure">
-              <span
-                class="slds-icon_container slds-icon-utility-info"
-                title="information"
-              >
-                <svg
-                  class="slds-icon slds-icon_small slds-icon-text-default"
-                  aria-hidden="true"
-                >
+              <span class="slds-icon_container slds-icon-utility-info" title="information">
+                <svg class="slds-icon slds-icon_small slds-icon-text-default" aria-hidden="true">
                   <use xlink:href="./vendor/symbols.svg#info"></use>
                 </svg>
                 <span class="slds-assistive-text">information</span>
@@ -220,12 +194,9 @@
               <p>
                 SF Plugin Explorer is sponsored by
                 <a title="Hutte" target="_blank" href="https://hutte.io"
-                  ><img
-                    id="hutte-logo"
-                    src="./assets/hutte-logo.svg"
-                    alt="hutte.io" /></a
-                >, a DevOps solution for Salesforce Professionals, created by
-                Salesforce Professionals.
+                  ><img id="hutte-logo" src="./assets/hutte-logo.svg" alt="hutte.io" /></a
+                >, a DevOps solution for Salesforce Professionals, created by Salesforce
+                Professionals.
               </p>
             </div>
           </div>

@@ -7,7 +7,7 @@ import { npmSearchQueries } from "../config.js";
 async function searchNpmPackages(query, results = [], size = 250, page = 0) {
   const from = size * page;
   const res = await fetch(
-    `https://registry.npmjs.org/-/v1/search${query}&size=${size}&from=${from}`
+    `https://registry.npmjs.org/-/v1/search${query}&size=${size}&from=${from}`,
   );
   const data = await res.json();
   results.push(
@@ -17,15 +17,13 @@ async function searchNpmPackages(query, results = [], size = 250, page = 0) {
         version: object.package.version,
         date: object.package.date,
         description: object.package.description,
-        authorName:
-          object.package.publisher?.actor?.name ??
-          object.package.publisher.username,
+        authorName: object.package.publisher?.actor?.name ?? object.package.publisher.username,
         npmDownloads: object.downloads.weekly,
         npmLink: object.package.links.npm,
         gitHubLink: object.package.links.repository,
         npmScoreFinal: object.score.final,
       };
-    })
+    }),
   );
   console.debug({ results: results.length, total: data.total });
   if (results.length < data.total) {

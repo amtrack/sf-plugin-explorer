@@ -28,9 +28,7 @@ async function main() {
   const plugins = JSON.parse(await readFile(join(".tmp", "packages.json")));
   const gitHubSlugs = plugins.map((pkg) => getGitHubSlug(pkg)).filter(Boolean);
   const limit = pLimit(10);
-  const repos = await Promise.all(
-    gitHubSlugs.map((slug) => limit(() => getRepoInfo(slug)))
-  );
+  const repos = await Promise.all(gitHubSlugs.map((slug) => limit(() => getRepoInfo(slug))));
   await writeFile(join(".tmp", "repos.json"), JSON.stringify(repos), "utf8");
 }
 

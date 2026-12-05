@@ -38,22 +38,16 @@ async function getCommands(plugins) {
           }));
       }
       return [];
-    })
+    }),
   );
   const allCommands = (await Promise.all(promises)).flat().filter(Boolean);
   return allCommands;
 }
 
 async function main() {
-  const packageResults = JSON.parse(
-    await readFile(join(".tmp", "packages.json"))
-  );
+  const packageResults = JSON.parse(await readFile(join(".tmp", "packages.json")));
   const commands = await getCommands(packageResults);
-  await writeFile(
-    join(".tmp", "commands.json"),
-    JSON.stringify(commands),
-    "utf8"
-  );
+  await writeFile(join(".tmp", "commands.json"), JSON.stringify(commands), "utf8");
 }
 
 main().catch((e) => {

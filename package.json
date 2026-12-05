@@ -3,16 +3,10 @@
   "version": "0.0.0-development",
   "private": true,
   "description": "discover sfdx/sf plugins and their commands",
-  "type": "module",
-  "repository": "https://github.com/amtrack/sf-plugin-explorer",
-  "author": "Matthias Rolke <mr.amtrack@gmail.com>",
   "license": "MIT",
-  "devDependencies": {
-    "@salesforce-ux/design-system": "2.264.3",
-    "gridjs": "6.2.0",
-    "p-limit": "7.3.1",
-    "serve": "14.2.6"
-  },
+  "author": "Matthias Rolke <mr.amtrack@gmail.com>",
+  "repository": "https://github.com/amtrack/sf-plugin-explorer",
+  "type": "module",
   "scripts": {
     "crawl": "./scripts/crawl.sh",
     "vendor": "./scripts/vendor.sh",
@@ -20,5 +14,11 @@
     "postinstall": "npm run vendor",
     "develop": "npm run build && serve ./site",
     "start": "serve ./site"
+  },
+  "devDependencies": {
+    "@salesforce-ux/design-system": "2.264.3",
+    "gridjs": "6.2.0",
+    "p-limit": "7.3.1",
+    "serve": "14.2.6"
   }
 }

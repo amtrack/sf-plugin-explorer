@@ -23,12 +23,10 @@ const defaultGridSettings = {
 
 const formatCell = (cell) => formatWithTitle(cell);
 
-const formatWithTitle = (value, title = value) =>
-  html(`<div title="${title}">${value}</div>`);
+const formatWithTitle = (value, title = value) => html(`<div title="${title}">${value}</div>`);
 
 const hideOfficial = document.getElementById("hide-official");
-const showPlugin = ({ name }) =>
-  !(hideOfficial.checked && name?.startsWith("@salesforce/"));
+const showPlugin = ({ name }) => !(hideOfficial.checked && name?.startsWith("@salesforce/"));
 
 const pluginsGrid = new Grid({
   ...defaultGridSettings,
@@ -39,7 +37,7 @@ const pluginsGrid = new Grid({
       formatter: (_, row) =>
         row.cells[1]?.data
           ? html(
-              `<a href="${row.cells[1]?.data}" title="${row.cells[0]?.data}" target="_blank">${row.cells[0].data}</a>`
+              `<a href="${row.cells[1]?.data}" title="${row.cells[0]?.data}" target="_blank">${row.cells[0].data}</a>`,
             )
           : row.cells[0].data,
     },
@@ -59,7 +57,7 @@ const pluginsGrid = new Grid({
       formatter: (_, row) =>
         row.cells[3]?.data
           ? html(
-              `<a href="${row.cells[3]?.data}" title="${row.cells[2].data}" target="_blank">${row.cells[2].data}</a>`
+              `<a href="${row.cells[3]?.data}" title="${row.cells[2].data}" target="_blank">${row.cells[2].data}</a>`,
             )
           : row.cells[2].data,
     },
@@ -85,14 +83,12 @@ const pluginsGrid = new Grid({
     { name: "Version", hidden: true },
     {
       name: html(
-        `<span title="Date and Version Number of last released version">Last Release</span>`
+        `<span title="Date and Version Number of last released version">Last Release</span>`,
       ),
       id: "last-release",
       width: "150px",
       formatter: (_, row) => {
-        const val = `${row.cells[8]?.data.substring(0, 10)} (${
-          row.cells[7]?.data
-        })`;
+        const val = `${row.cells[8]?.data.substring(0, 10)} (${row.cells[7]?.data})`;
         return formatCell(val);
       },
     },
@@ -113,19 +109,21 @@ const pluginsGrid = new Grid({
   server: {
     url: "data/plugins.min.json",
     then: (data) =>
-      data.filter(showPlugin).map((pkg) => [
-        pkg.name,
-        pkg.npmLink,
-        pkg.gitHubStargazersCount,
-        pkg.gitHubLink,
-        pkg.npmDownloads,
-        pkg.description,
-        pkg.authorName,
-        pkg.version,
-        pkg.date,
-        pkg.dependenciesCount,
-        pkg.pluginLibrary,
-      ]),
+      data
+        .filter(showPlugin)
+        .map((pkg) => [
+          pkg.name,
+          pkg.npmLink,
+          pkg.gitHubStargazersCount,
+          pkg.gitHubLink,
+          pkg.npmDownloads,
+          pkg.description,
+          pkg.authorName,
+          pkg.version,
+          pkg.date,
+          pkg.dependenciesCount,
+          pkg.pluginLibrary,
+        ]),
   },
   language: {
     search: {
@@ -144,7 +142,7 @@ const commandsGrid = new Grid({
       formatter: (_, row) =>
         row.cells[3]?.data
           ? html(
-              `<a href="${row.cells[3]?.data}" title="${row.cells[0]?.data}" target="_blank">${row.cells[0].data}</a>`
+              `<a href="${row.cells[3]?.data}" title="${row.cells[0]?.data}" target="_blank">${row.cells[0].data}</a>`,
             )
           : row.cells[0].data,
     },

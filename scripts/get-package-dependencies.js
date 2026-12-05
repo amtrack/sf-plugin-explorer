@@ -8,29 +8,20 @@ async function getPackageDependencies(packageNames) {
   const limit = pLimit(5);
   const promises = packageNames.map((packageName) =>
     limit(async () => {
-      const res = await fetch(
-        `https://registry.npmjs.org/${packageName}/latest`
-      );
+      const res = await fetch(`https://registry.npmjs.org/${packageName}/latest`);
       if (!res.ok) {
-        throw new Error(
-          `Fetching NPM package dependencies failed for package ${packageName}`,
-          {
-            cause: new Error(
-              `${res.status} ${res.statusText}: ${await res.text()}`
-            ),
-          }
-        );
+        throw new Error(`Fetching NPM package dependencies failed for package ${packageName}`, {
+          cause: new Error(`${res.status} ${res.statusText}: ${await res.text()}`),
+        });
       }
       return await res.json();
-    })
+    }),
   );
   const packages = await Promise.all(promises);
   return packages.map((pkg) => {
     return {
       name: pkg.name,
-      dependenciesCount: pkg.dependencies
-        ? Object.keys(pkg.dependencies).length
-        : 0,
+      dependenciesCount: pkg.dependencies ? Object.keys(pkg.dependencies).length : 0,
       pluginLibrary: getPluginLibrary(pkg),
     };
   });
@@ -50,11 +41,7 @@ async function main() {
   const packages = JSON.parse(await readFile(join(".tmp", "packages.json")));
   const npmPackageNames = packages.map((pkg) => pkg.name);
   const dependencies = await getPackageDependencies(npmPackageNames);
-  await writeFile(
-    join(".tmp", "package-dependencies.json"),
-    JSON.stringify(dependencies),
-    "utf8"
-  );
+  await writeFile(join(".tmp", "package-dependencies.json"), JSON.stringify(dependencies), "utf8");
 }
 
 main().catch((e) => {
