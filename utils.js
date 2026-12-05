@@ -1,4 +1,4 @@
-export function compareWithUndefined(a, b) {
+function compareWithUndefined(a, b) {
   if (a === b) {
     return 0;
   }

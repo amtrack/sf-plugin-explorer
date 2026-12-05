@@ -1,0 +1,6 @@
+{
+  "entry": ["site/index.js", "site/components/*.js", "site/*.css"],
+  "ignorePatterns": ["site/vendor/**"],
+  "ignoreDependencies": ["@salesforce-ux/design-system", "gridjs"],
+  "supportEntry": ["scripts/*.js"]
+}
